@@ -1,0 +1,29 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Family Life [RP]",
+  "description": "Models, animations and icons for Family Life.",
+  "uuid": "a2265de2-5049-439b-864d-bf1060d7facc",
+  "version": [
+   0,
+   2,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   20
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "42afc044-6519-4aaa-9e0f-944c672002fa",
+   "version": [
+    0,
+    2,
+    0
+   ]
+  }
+ ]
+}

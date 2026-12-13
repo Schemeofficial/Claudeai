@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Family Life [BP]",
+    "description": "Villagers become a living family with moods, memories, beds and a phone to message them. Phase 2 prototype.",
+    "uuid": "cb1eab79-35ea-4fd5-817d-f9a953e87886",
+    "version": [
+      0,
+      2,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      20
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "34769857-c0ba-49cf-910d-be03712456fa",
+      "version": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "bd212191-cc9d-4e67-9cbe-9504150f6015",
+      "version": [
+        0,
+        2,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a2265de2-5049-439b-864d-bf1060d7facc",
+      "version": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.9.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.1.0"
+    }
+  ]
+}

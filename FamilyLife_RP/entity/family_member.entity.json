@@ -1,0 +1,103 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "fl:family_member",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "m0": "textures/entity/fl/man_0",
+    "m1": "textures/entity/fl/man_1",
+    "m2": "textures/entity/fl/man_2",
+    "m3": "textures/entity/fl/man_3",
+    "m4": "textures/entity/fl/man_4",
+    "m5": "textures/entity/fl/man_5",
+    "m6": "textures/entity/fl/man_6",
+    "m7": "textures/entity/fl/man_7",
+    "m8": "textures/entity/fl/man_8",
+    "w0": "textures/entity/fl/woman_0",
+    "w1": "textures/entity/fl/woman_1",
+    "w2": "textures/entity/fl/woman_2",
+    "w3": "textures/entity/fl/woman_3",
+    "w4": "textures/entity/fl/woman_4",
+    "w5": "textures/entity/fl/woman_5",
+    "w6": "textures/entity/fl/woman_6",
+    "w7": "textures/entity/fl/woman_7",
+    "w8": "textures/entity/fl/woman_8",
+    "b0": "textures/entity/fl/boy_0",
+    "b1": "textures/entity/fl/boy_1",
+    "g0": "textures/entity/fl/girl_0",
+    "g1": "textures/entity/fl/girl_1"
+   },
+   "geometry": {
+    "man": "geometry.fl_man",
+    "woman": "geometry.fl_woman",
+    "boy": "geometry.fl_boy",
+    "girl": "geometry.fl_girl"
+   },
+   "animations": {
+    "man_walk": "animation.fl_man.walk",
+    "man_idle": "animation.fl_man.idle",
+    "man_sleep": "animation.fl_man.sleep",
+    "man_look": "animation.fl_man.look",
+    "man_ctrl": "controller.animation.fl_man",
+    "woman_walk": "animation.fl_woman.walk",
+    "woman_idle": "animation.fl_woman.idle",
+    "woman_sleep": "animation.fl_woman.sleep",
+    "woman_look": "animation.fl_woman.look",
+    "woman_ctrl": "controller.animation.fl_woman",
+    "boy_walk": "animation.fl_boy.walk",
+    "boy_idle": "animation.fl_boy.idle",
+    "boy_sleep": "animation.fl_boy.sleep",
+    "boy_look": "animation.fl_boy.look",
+    "boy_ctrl": "controller.animation.fl_boy",
+    "girl_walk": "animation.fl_girl.walk",
+    "girl_idle": "animation.fl_girl.idle",
+    "girl_sleep": "animation.fl_girl.sleep",
+    "girl_look": "animation.fl_girl.look",
+    "girl_ctrl": "controller.animation.fl_girl"
+   },
+   "scripts": {
+    "pre_animation": [
+     "variable.modified_tcos0 = Math.clamp(((Math.cos(query.modified_distance_moved * 13.5) * Math.min(query.modified_move_speed, 0.6) / variable.gliding_speed_value) * 25.0), -12.5, 12.5);",
+     "variable.fl_look = query.property('fl:look');",
+     "variable.fl_type = variable.fl_look < 9 ? 0 : (variable.fl_look < 18 ? 1 : (variable.fl_look < 20 ? 2 : 3));"
+    ],
+    "animate": [
+     {
+      "man_look": "variable.fl_type == 0"
+     },
+     {
+      "man_ctrl": "variable.fl_type == 0"
+     },
+     {
+      "woman_look": "variable.fl_type == 1"
+     },
+     {
+      "woman_ctrl": "variable.fl_type == 1"
+     },
+     {
+      "boy_look": "variable.fl_type == 2"
+     },
+     {
+      "boy_ctrl": "variable.fl_type == 2"
+     },
+     {
+      "girl_look": "variable.fl_type == 3"
+     },
+     {
+      "girl_ctrl": "variable.fl_type == 3"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.fl_family"
+   ],
+   "spawn_egg": {
+    "base_color": "#E8C39E",
+    "overlay_color": "#5B8C5A"
+   }
+  }
+ }
+}

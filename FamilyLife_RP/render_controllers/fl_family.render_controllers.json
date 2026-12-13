@@ -1,0 +1,70 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.fl_family": {
+   "arrays": {
+    "geometries": {
+     "Array.geos": [
+      "Geometry.man",
+      "Geometry.man",
+      "Geometry.man",
+      "Geometry.man",
+      "Geometry.man",
+      "Geometry.man",
+      "Geometry.man",
+      "Geometry.man",
+      "Geometry.man",
+      "Geometry.woman",
+      "Geometry.woman",
+      "Geometry.woman",
+      "Geometry.woman",
+      "Geometry.woman",
+      "Geometry.woman",
+      "Geometry.woman",
+      "Geometry.woman",
+      "Geometry.woman",
+      "Geometry.boy",
+      "Geometry.boy",
+      "Geometry.girl",
+      "Geometry.girl"
+     ]
+    },
+    "textures": {
+     "Array.texs": [
+      "Texture.m0",
+      "Texture.m1",
+      "Texture.m2",
+      "Texture.m3",
+      "Texture.m4",
+      "Texture.m5",
+      "Texture.m6",
+      "Texture.m7",
+      "Texture.m8",
+      "Texture.w0",
+      "Texture.w1",
+      "Texture.w2",
+      "Texture.w3",
+      "Texture.w4",
+      "Texture.w5",
+      "Texture.w6",
+      "Texture.w7",
+      "Texture.w8",
+      "Texture.b0",
+      "Texture.b1",
+      "Texture.g0",
+      "Texture.g1"
+     ]
+    }
+   },
+   "geometry": "Array.geos[query.property('fl:look')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.texs[query.property('fl:look')]"
+   ]
+  }
+ }
+}

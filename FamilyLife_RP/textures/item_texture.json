@@ -1,0 +1,9 @@
+{
+ "resource_pack_name": "family_life",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "fl_family_notebook": {
+   "textures": "textures/items/fl_family_notebook"
+  }
+ }
+}

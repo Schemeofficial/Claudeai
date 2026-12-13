@@ -1,0 +1,181 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.fl_man": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "animations": [
+      "man_idle"
+     ],
+     "blend_transition": 0.2,
+     "transitions": [
+      {
+       "sleep": "(q.is_sleeping || q.property('fl:asleep'))"
+      },
+      {
+       "walk": "q.modified_move_speed > 0.01"
+      }
+     ]
+    },
+    "walk": {
+     "animations": [
+      "man_walk"
+     ],
+     "blend_transition": 0.2,
+     "transitions": [
+      {
+       "sleep": "(q.is_sleeping || q.property('fl:asleep'))"
+      },
+      {
+       "default": "q.modified_move_speed <= 0.01"
+      }
+     ]
+    },
+    "sleep": {
+     "animations": [
+      "man_sleep"
+     ],
+     "blend_transition": 0.3,
+     "transitions": [
+      {
+       "default": "!(q.is_sleeping || q.property('fl:asleep'))"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.fl_woman": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "animations": [
+      "woman_idle"
+     ],
+     "blend_transition": 0.2,
+     "transitions": [
+      {
+       "sleep": "(q.is_sleeping || q.property('fl:asleep'))"
+      },
+      {
+       "walk": "q.modified_move_speed > 0.01"
+      }
+     ]
+    },
+    "walk": {
+     "animations": [
+      "woman_walk"
+     ],
+     "blend_transition": 0.2,
+     "transitions": [
+      {
+       "sleep": "(q.is_sleeping || q.property('fl:asleep'))"
+      },
+      {
+       "default": "q.modified_move_speed <= 0.01"
+      }
+     ]
+    },
+    "sleep": {
+     "animations": [
+      "woman_sleep"
+     ],
+     "blend_transition": 0.3,
+     "transitions": [
+      {
+       "default": "!(q.is_sleeping || q.property('fl:asleep'))"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.fl_boy": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "animations": [
+      "boy_idle"
+     ],
+     "blend_transition": 0.2,
+     "transitions": [
+      {
+       "sleep": "(q.is_sleeping || q.property('fl:asleep'))"
+      },
+      {
+       "walk": "q.modified_move_speed > 0.01"
+      }
+     ]
+    },
+    "walk": {
+     "animations": [
+      "boy_walk"
+     ],
+     "blend_transition": 0.2,
+     "transitions": [
+      {
+       "sleep": "(q.is_sleeping || q.property('fl:asleep'))"
+      },
+      {
+       "default": "q.modified_move_speed <= 0.01"
+      }
+     ]
+    },
+    "sleep": {
+     "animations": [
+      "boy_sleep"
+     ],
+     "blend_transition": 0.3,
+     "transitions": [
+      {
+       "default": "!(q.is_sleeping || q.property('fl:asleep'))"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.fl_girl": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "animations": [
+      "girl_idle"
+     ],
+     "blend_transition": 0.2,
+     "transitions": [
+      {
+       "sleep": "(q.is_sleeping || q.property('fl:asleep'))"
+      },
+      {
+       "walk": "q.modified_move_speed > 0.01"
+      }
+     ]
+    },
+    "walk": {
+     "animations": [
+      "girl_walk"
+     ],
+     "blend_transition": 0.2,
+     "transitions": [
+      {
+       "sleep": "(q.is_sleeping || q.property('fl:asleep'))"
+      },
+      {
+       "default": "q.modified_move_speed <= 0.01"
+      }
+     ]
+    },
+    "sleep": {
+     "animations": [
+      "girl_sleep"
+     ],
+     "blend_transition": 0.3,
+     "transitions": [
+      {
+       "default": "!(q.is_sleeping || q.property('fl:asleep'))"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

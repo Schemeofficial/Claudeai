@@ -1,0 +1,312 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "fl:family_member",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "fl:look": {
+          "type": "int",
+          "range": [
+            0,
+            31
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fl:asleep": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "fl:roaming": {
+        "minecraft:behavior.random_stroll": {
+          "priority": 6,
+          "speed_multiplier": 0.6,
+          "interval": 100,
+          "xz_dist": 10,
+          "y_dist": 7
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 7,
+          "look_distance": 6,
+          "probability": 0.02
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 9
+        }
+      },
+      "fl:attentive": {
+        "minecraft:behavior.look_at_player": {
+          "priority": 3,
+          "look_distance": 10,
+          "probability": 1
+        }
+      },
+      "fl:seeking_bed": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 2,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 16,
+          "search_height": 4,
+          "goal_radius": 1.5,
+          "speed_multiplier": 0.9,
+          "stay_duration": 0,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "minecraft:bed"
+          ],
+          "on_reach": [
+            {
+              "event": "fl:reached_bed",
+              "target": "self"
+            }
+          ]
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 6,
+          "speed_multiplier": 0.6,
+          "interval": 100,
+          "xz_dist": 10,
+          "y_dist": 7
+        }
+      },
+      "fl:asleep": {
+        "minecraft:collision_box": {
+          "width": 0.8,
+          "height": 0.3
+        },
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:pushable": {
+          "is_pushable": false,
+          "is_pushable_by_piston": false
+        },
+        "minecraft:damage_sensor": {
+          "triggers": {
+            "on_damage": {
+              "event": "fl:wake_hurt"
+            }
+          }
+        }
+      },
+      "fl:child": {
+        "minecraft:collision_box": {
+          "width": 0.5,
+          "height": 1.3
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "villager",
+          "family_member",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:movement": {
+        "value": 0.5
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.9
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:nameable": {
+        "alwaysShow": true,
+        "allowNameTagRenaming": true
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": false,
+        "avoid_water": true,
+        "avoid_damage_blocks": true,
+        "is_amphibious": true,
+        "can_pass_doors": true,
+        "can_open_doors": true
+      },
+      "minecraft:annotation.open_door": {},
+      "minecraft:behavior.open_door": {
+        "priority": 6,
+        "close_door_after": true
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:dweller": {
+        "dwelling_type": "village",
+        "dweller_role": "inhabitant",
+        "can_find_poi": true
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.panic": {
+        "priority": 1,
+        "speed_multiplier": 1.2
+      },
+      "minecraft:behavior.avoid_mob_type": {
+        "priority": 3,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "zombie"
+            },
+            "max_dist": 8,
+            "walk_speed_multiplier": 0.8,
+            "sprint_speed_multiplier": 1.0
+          },
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "illager"
+            },
+            "max_dist": 12,
+            "walk_speed_multiplier": 0.8,
+            "sprint_speed_multiplier": 1.0
+          }
+        ]
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              }
+            },
+            "swing": true,
+            "interact_text": "action.interact.fl_talk"
+          }
+        ]
+      },
+      "minecraft:conditional_bandwidth_optimization": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "fl:roaming"
+          ]
+        }
+      },
+      "fl:set_roaming": {
+        "remove": {
+          "component_groups": [
+            "fl:attentive",
+            "fl:seeking_bed",
+            "fl:asleep"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "fl:roaming"
+          ]
+        },
+        "set_property": {
+          "fl:asleep": false
+        }
+      },
+      "fl:set_attentive": {
+        "remove": {
+          "component_groups": [
+            "fl:roaming",
+            "fl:seeking_bed",
+            "fl:asleep"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "fl:attentive"
+          ]
+        },
+        "set_property": {
+          "fl:asleep": false
+        }
+      },
+      "fl:set_sleeping": {
+        "remove": {
+          "component_groups": [
+            "fl:roaming",
+            "fl:attentive",
+            "fl:asleep"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "fl:seeking_bed"
+          ]
+        }
+      },
+      "fl:reached_bed": {
+        "remove": {
+          "component_groups": [
+            "fl:seeking_bed"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "fl:asleep"
+          ]
+        },
+        "set_property": {
+          "fl:asleep": true
+        }
+      },
+      "fl:wake_hurt": {
+        "remove": {
+          "component_groups": [
+            "fl:attentive",
+            "fl:seeking_bed",
+            "fl:asleep"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "fl:roaming"
+          ]
+        },
+        "set_property": {
+          "fl:asleep": false
+        }
+      },
+      "fl:become_child": {
+        "add": {
+          "component_groups": [
+            "fl:child"
+          ]
+        }
+      },
+      "fl:become_adult": {
+        "remove": {
+          "component_groups": [
+            "fl:child"
+          ]
+        }
+      }
+    }
+  }
+}

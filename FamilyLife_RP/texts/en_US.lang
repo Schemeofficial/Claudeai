@@ -1,0 +1,4 @@
+item.fl:family_notebook=Family Phone
+entity.fl:family_member.name=Family Member
+item.spawn_egg.entity.fl:family_member.name=Family Member Spawn Egg
+action.interact.fl_talk=Talk or give a gift
